@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSniper EA | Precision Spike Trading</title>
+  <meta name="description" content="AutoSniper EA for Boom/Crash indices. Smart attempts, cascade mode, HTF bias, USD spike trailing, and robust risk controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="topbar" id="top">
+    <div class="brand">AutoSniper <span>EA</span></div>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how">How To Trade</a>
+      <a href="#suggestions">Suggestions</a>
+      <a href="#media">Media</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="#pricing">Get Access</a>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-banner">
+        <p class="eyebrow">Built for Boom/Crash Traders</p>
+        <h1>Trade spikes with structure, not stress.</h1>
+        <p class="lead">AutoSniper is a full tactical framework: attempt logic, cascade mode, HTF bias, and USD smart fallback trailing for small or large spikes.</p>
+        <div class="hero-cta">
+          <a class="btn js-stripe-link" href="#" target="_blank" rel="noopener">Buy With Stripe</a>
+          <a class="btn btn-wa js-whatsapp-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-tg js-telegram-link" href="#" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn-ghost" href="#how">How It Works</a>
+        </div>
+        <div class="chips">
+          <span>Attempt + Cascade</span>
+          <span>SL by % or Points</span>
+          <span>USD Smart Fallback Trail</span>
+          <span>Backtester Friendly</span>
+        </div>
+      </div>
+      <aside class="hero-metrics card">
+        <h3>System Snapshot</h3>
+        <ul>
+          <li><strong>2</strong> execution modes</li>
+          <li><strong>3</strong> HTF bias levels</li>
+          <li><strong>1</strong> live control panel</li>
+          <li><strong>100%</strong> user-configurable risk flow</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="media" class="media">
+      <h2>Screenshots & Video Walkthrough</h2>
+      <p class="media-lead">Show traders exactly what they are buying. Replace these demo assets with your real MT5 screenshots and session recording.</p>
+      <div class="media-grid">
+        <article class="card media-card">
+          <img src="./assets/dashboard-01.svg" alt="AutoSniper dashboard screenshot 1" />
+          <p>Main dashboard with attempt/cascade mode, HTF bar, and control panel.</p>
+        </article>
+        <article class="card media-card">
+          <img src="./assets/dashboard-02.svg" alt="AutoSniper dashboard screenshot 2" />
+          <p>Protection block showing BE, standard trail, and USD smart fallback trail controls.</p>
+        </article>
+        <article class="card media-card media-video">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="AutoSniper walkthrough video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p>Replace with your own walkthrough: setup, entry flow, and exit management.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-head">
+      <h2>Everything in one decision engine</h2>
+      <p>From entry timing to profit lock, every step is visible and adjustable directly on chart.</p>
+    </section>
+
+    <section id="features" class="grid two">
+      <article class="card">
+        <h3>1) Smart Entry Logic</h3>
+        <ul>
+          <li>Sequential A1/A2/A3 attempt model</li>
+          <li>Fresh-run guard against bad mid-run entries</li>
+          <li>Optional filters: stretch, speed, trend, chop</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>2) Adaptive Exposure</h3>
+        <ul>
+          <li>HTF M5 + M15 bias scoring</li>
+          <li>Adaptive lot reduction by market regime</li>
+          <li>Risk governor: daily cap, spread, cooldown</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>3) Profit Protection</h3>
+        <ul>
+          <li>Breakeven + standard trailing</li>
+          <li>Spike-based USD trail with fallback for smaller moves</li>
+          <li>SL supports percent distance or points</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>4) Execution UX</h3>
+        <ul>
+          <li>In-chart controls for fast parameter tuning</li>
+          <li>Symbol presets for Boom/Crash profiles</li>
+          <li>Cleaner backtesting with input-priority option</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="how" class="how card">
+      <h2>How To Trade With AutoSniper</h2>
+      <div class="steps">
+        <article>
+          <span>Step 1</span>
+          <h4>Pick mode and baseline</h4>
+          <p>Use Attempt mode for controlled sequence entries. Use Cascade mode for layered continuation entries.</p>
+        </article>
+        <article>
+          <span>Step 2</span>
+          <h4>Define risk first</h4>
+          <p>Set SL mode (% recommended), daily guard, and max trades before changing aggressive settings.</p>
+        </article>
+        <article>
+          <span>Step 3</span>
+          <h4>Configure spike protection</h4>
+          <p>Enable USD Spike Trail. Set `Trigger$` and keep Smart Fallback ON so smaller spikes still secure profit.</p>
+        </article>
+        <article>
+          <span>Step 4</span>
+          <h4>Backtest then deploy</h4>
+          <p>Run symbol-specific tests, then go live with smaller lot until behavior matches expected execution.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="suggestions" class="suggestions">
+      <h2>Suggested Starting Rules</h2>
+      <div class="grid three">
+        <article class="card">
+          <h4>For Smaller Spikes</h4>
+          <p>Use lower USD trigger and stronger fallback.</p>
+          <ul>
+            <li>Trigger$: 80-120</li>
+            <li>Min$: 20-35</li>
+            <li>MinLk%: 40-55</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>For Volatile Sessions</h4>
+          <p>Prioritize capital protection over entry frequency.</p>
+          <ul>
+            <li>Enable spread guard</li>
+            <li>Enable streak cooldown</li>
+            <li>Reduce lot by 20-40%</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h4>For Backtesting</h4>
+          <p>Keep results reproducible and comparable.</p>
+          <ul>
+            <li>Disable memory override</li>
+            <li>Test symbol-by-symbol</li>
+            <li>Compare SL % vs points</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid two testimonials">
+      <blockquote class="card quote">
+        <p>"Smart fallback changed my exits. Smaller spikes now pay instead of fading back."</p>
+        <cite>Crash 300 Trader</cite>
+      </blockquote>
+      <blockquote class="card quote">
+        <p>"The panel makes intraday adjustments practical without touching source code."</p>
+        <cite>Boom 1000 Trader</cite>
+      </blockquote>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <div class="price-card">
+        <p class="eyebrow">Limited Launch Offer</p>
+        <h2>$299 <span>one-time</span></h2>
+        <p class="countdown">Offer refresh in <span id="countdown">23:59:59</span></p>
+        <ul>
+          <li>AutoSniper EA (latest version)</li>
+          <li>Dashboard + presets included</li>
+          <li>Setup guide + parameter starter pack</li>
+          <li>Direct updates for future improvements</li>
+        </ul>
+        <div class="buy-stack">
+          <a class="btn js-stripe-link" href="#" aria-label="Buy now with Stripe" target="_blank" rel="noopener">Checkout With Stripe</a>
+          <a class="btn btn-wa js-whatsapp-link" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a class="btn btn-tg js-telegram-link" href="#" target="_blank" rel="noopener">Ask on Telegram</a>
+        </div>
+        <p class="fine">Broker and market conditions affect results. Trade responsibly.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Can I use this in Strategy Tester?</summary>
+        <p>Yes. Backtester mode uses your selected inputs directly, without forcing old memory settings.</p>
+      </details>
+      <details>
+        <summary>Do I need one setup for all symbols?</summary>
+        <p>No. Use presets as a base, then tune by symbol behavior and risk appetite.</p>
+      </details>
+      <details>
+        <summary>Is this a guaranteed-profit tool?</summary>
+        <p>No EA can guarantee profit. AutoSniper focuses on process consistency and risk control.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>© <span id="year"></span> AutoSniper EA. All rights reserved.</p>
+      <div>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
