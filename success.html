@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful | AutoSniper EA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: Manrope, sans-serif; color: #eef2ff; background: radial-gradient(circle at 10% 10%, rgba(106,128,255,.25), transparent 60%), #090a0d; }
+    .box { width: min(640px, 92vw); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 24px; background: rgba(12,13,16,.82); }
+    h1 { margin-top: 0; font-family: Syne, sans-serif; }
+    .license { margin: 14px 0; padding: 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); word-break: break-word; }
+    a { color: #b9c7ff; }
+    .btn { display: inline-block; margin-top: 12px; padding: 10px 14px; border-radius: 9px; background: linear-gradient(90deg, #f4f7ff, #9cb2ff); color: #0b0d10; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="box">
+    <h1>Payment Received</h1>
+    <p>Your license is being prepared. Keep this key private.</p>
+    <div id="status">Loading license...</div>
+    <div id="license" class="license" hidden></div>
+    <a id="download" class="btn" href="#" hidden>Download EA</a>
+    <p><a href="/">Back to homepage</a></p>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById("status");
+    const licenseEl = document.getElementById("license");
+    const downloadEl = document.getElementById("download");
+
+    async function loadLicense() {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get("session_id");
+      if (!sessionId) {
+        statusEl.textContent = "Missing session_id in URL.";
+        return;
+      }
+
+      try {
+        const response = await fetch(`/.netlify/functions/get-license?session_id=${encodeURIComponent(sessionId)}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Could not fetch license.");
+        }
+
+        statusEl.textContent = "License ready:";
+        licenseEl.textContent = data.licenseKey;
+        licenseEl.hidden = false;
+        downloadEl.href = data.downloadUrl;
+        downloadEl.hidden = false;
+      } catch (error) {
+        statusEl.textContent = error.message;
+      }
+    }
+
+    loadLicense();
+  </script>
+</body>
+</html>
