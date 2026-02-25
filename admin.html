@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoSniper Admin</title>
+  <style>
+    body { margin: 0; font-family: Manrope, Arial, sans-serif; background: #090a0d; color: #eff3ff; }
+    main { width: min(860px, 94vw); margin: 40px auto; }
+    .card { border: 1px solid rgba(255,255,255,.15); background: rgba(16,18,23,.86); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    input, textarea { width: 100%; border: 1px solid rgba(255,255,255,.18); background: #0d1016; color: #f0f4ff; border-radius: 8px; padding: 10px; }
+    button { border: 0; border-radius: 8px; background: linear-gradient(90deg, #eef3ff, #9ab2ff); color: #0a0d12; font-weight: 700; padding: 9px 12px; cursor: pointer; }
+    .row { display: grid; gap: 8px; margin: 8px 0; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #0b0d12; border: 1px solid rgba(255,255,255,.13); border-radius: 8px; padding: 10px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AutoSniper Admin Controls</h1>
+    <div class="card">
+      <div class="row">
+        <label>Admin API Key (Bearer token)</label>
+        <input id="adminKey" type="password" placeholder="ADMIN_API_KEY" />
+      </div>
+      <div class="row">
+        <label>License Key</label>
+        <textarea id="licenseKey" rows="3" placeholder="Paste full license token"></textarea>
+      </div>
+      <div class="row">
+        <label>Revoke Reason (optional)</label>
+        <input id="revokeReason" type="text" placeholder="Chargeback / leak / abuse" />
+      </div>
+      <div class="actions">
+        <button data-action="status">Status</button>
+        <button data-action="revoke">Revoke</button>
+        <button data-action="unrevoke">Unrevoke</button>
+        <button data-action="reset">Reset Binding</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>Response</strong>
+      <pre id="output">Ready.</pre>
+    </div>
+  </main>
+
+  <script>
+    const output = document.getElementById("output");
+
+    const endpoints = {
+      status: "/.netlify/functions/admin-license-status",
+      revoke: "/.netlify/functions/admin-revoke-license",
+      unrevoke: "/.netlify/functions/admin-unrevoke-license",
+      reset: "/.netlify/functions/admin-reset-license"
+    };
+
+    async function run(action) {
+      const key = document.getElementById("adminKey").value.trim();
+      const licenseKey = document.getElementById("licenseKey").value.trim();
+      const reason = document.getElementById("revokeReason").value.trim();
+
+      if (!key || !licenseKey) {
+        output.textContent = "admin key and license key are required";
+        return;
+      }
+
+      output.textContent = "Loading...";
+
+      const body = { licenseKey };
+      if (action === "revoke" && reason) body.reason = reason;
+
+      try {
+        const response = await fetch(endpoints[action], {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            authorization: `Bearer ${key}`
+          },
+          body: JSON.stringify(body)
+        });
+
+        const data = await response.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        output.textContent = error.message;
+      }
+    }
+
+    document.querySelectorAll("button[data-action]").forEach((button) => {
+      button.addEventListener("click", () => run(button.dataset.action));
+    });
+  </script>
+</body>
+</html>

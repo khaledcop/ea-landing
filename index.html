@@ -12,11 +12,10 @@
 </head>
 <body>
   <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="bg-layer bg-grid" aria-hidden="true"></div>
-  <div class="bg-layer bg-vignette" aria-hidden="true"></div>
+  <div class="bg-layer bg-stars" aria-hidden="true"></div>
 
   <header class="topbar" id="top">
-    <a class="brand" href="#top">AutoSniper <span>EA</span></a>
+    <a class="brand" href="#top">AS</a>
     <nav class="nav" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#buyers">Buyer Flow</a>
@@ -25,166 +24,121 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <button class="btn btn-primary js-buy" type="button">Buy Now</button>
+    <div class="top-actions">
+      <a class="mini-link" href="/admin.html">Admin</a>
+      <button class="btn btn-primary js-buy" type="button">Buy</button>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">Premium System for Boom/Crash Traders</p>
-        <h1>Engineered To Feel <span>Institutional.</span></h1>
-        <p class="lead">
-          A premium execution framework with protected license activation, controlled risk flow,
-          and a secure buyer pipeline from checkout to instant delivery.
-        </p>
+    <section class="hero panel panel-gradient reveal">
+      <div class="hero-copy">
+        <p class="eyebrow">Hi, premium traders</p>
+        <h1>AutoSniper EA,<br/>built for precision and protection.</h1>
+        <p class="lead">Aesthetic premium shell with real licensing security. Buyers pay, receive key, and run only on authorized account IDs.</p>
         <div class="hero-actions">
           <button class="btn btn-primary js-buy" type="button">Checkout Securely</button>
           <a class="btn btn-ghost" href="#buyers">See Buyer Flow</a>
         </div>
-        <div class="hero-tags">
-          <span>1 License = 1 Trading Account</span>
-          <span>Server-Side Validation</span>
-          <span>Protected Download</span>
-        </div>
       </div>
-
-      <div class="hero-panel tilt-card reveal" data-speed="0.08">
-        <h3>Live Control Snapshot</h3>
+      <aside class="hero-note tilt-card" data-speed="0.06">
+        <h3>Security Snapshot</h3>
         <ul>
-          <li><strong>Attempt + Cascade</strong> dynamic execution modes</li>
-          <li><strong>Risk-first</strong> SL/BE/trailing configuration</li>
-          <li><strong>Smart fallback trail</strong> for smaller spikes</li>
-          <li><strong>License lock</strong> tied to active account</li>
+          <li>License token signed server-side</li>
+          <li>One account binding policy</li>
+          <li>Admin revoke/unrevoke/reset</li>
+          <li>Protected download endpoint</li>
         </ul>
+      </aside>
+    </section>
+
+    <section class="panel logos reveal">
+      <p class="muted-title">Trusted by active index traders</p>
+      <div class="logo-row">
+        <span>MT5</span><span>Boom/Crash</span><span>Risk-first</span><span>Fast Support</span><span>Secure License</span>
       </div>
     </section>
 
-    <section id="features" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">What You Get</p>
-        <h2>Built Like A Product, Not Just A Script</h2>
+    <section id="features" class="panel reveal">
+      <div class="section-head">
+        <p class="eyebrow">01 — Core</p>
+        <h2>Execution and risk architecture</h2>
       </div>
       <div class="grid three">
-        <article class="card tilt-card reveal" data-speed="0.03">
-          <h3>Execution Intelligence</h3>
-          <p>Sequential attempts, HTF-aware bias, and smart filters that reduce weak entries.</p>
-        </article>
-        <article class="card tilt-card reveal" data-speed="0.04">
-          <h3>Risk Architecture</h3>
-          <p>SL by percentage or points, break-even logic, and adaptive trailing for cleaner exits.</p>
-        </article>
-        <article class="card tilt-card reveal" data-speed="0.05">
-          <h3>Premium Delivery Stack</h3>
-          <p>Checkout, license generation, secure download, and validation endpoint in one flow.</p>
-        </article>
+        <article class="card tilt-card" data-speed="0.03"><h3>Execution Intelligence</h3><p>Sequential attempts, HTF-aware bias, and filters for weak entries.</p></article>
+        <article class="card tilt-card" data-speed="0.04"><h3>Risk Architecture</h3><p>SL by percentage/points, BE logic, and adaptive trailing exits.</p></article>
+        <article class="card tilt-card" data-speed="0.05"><h3>Premium Delivery</h3><p>Stripe checkout, key issuance, protected download, runtime validation.</p></article>
       </div>
     </section>
 
-    <section id="buyers" class="section buyer-flow">
-      <div class="section-head reveal">
-        <p class="eyebrow">Buyer Journey</p>
-        <h2>Zero Friction From Payment To Activation</h2>
+    <section id="buyers" class="panel panel-gradient reveal">
+      <div class="section-head">
+        <p class="eyebrow">02 — Buyer Flow</p>
+        <h2>From payment to activation</h2>
       </div>
       <div class="timeline">
-        <article class="step reveal">
-          <span>01</span>
-          <h3>Secure Checkout</h3>
-          <p>Buyer clicks checkout and pays via Stripe-hosted payment page.</p>
-        </article>
-        <article class="step reveal">
-          <span>02</span>
-          <h3>Instant License Issued</h3>
-          <p>Webhook generates a unique key and stores activation rules server-side.</p>
-        </article>
-        <article class="step reveal">
-          <span>03</span>
-          <h3>Protected Download</h3>
-          <p>Only valid license holders can request the EA download endpoint.</p>
-        </article>
-        <article class="step reveal">
-          <span>04</span>
-          <h3>Runtime Validation</h3>
-          <p>EA verifies the license with your API before operating on the account.</p>
-        </article>
+        <article class="step"><span>01</span><h3>Checkout</h3><p>Stripe hosted checkout handles payment securely.</p></article>
+        <article class="step"><span>02</span><h3>License</h3><p>Paid session maps to signed license token.</p></article>
+        <article class="step"><span>03</span><h3>Download</h3><p>Download route rejects revoked/invalid licenses.</p></article>
+        <article class="step"><span>04</span><h3>Run</h3><p>EA validates key + account binding before operation.</p></article>
       </div>
     </section>
 
-    <section id="proof" class="section">
-      <div class="section-head reveal">
-        <p class="eyebrow">Happy Customers</p>
-        <h2>What Traders Are Saying</h2>
+    <section id="proof" class="panel reveal">
+      <div class="section-head">
+        <p class="eyebrow">03 — Social Proof</p>
+        <h2>Happy customers</h2>
       </div>
       <div class="grid three testimonials">
-        <blockquote class="card reveal">
-          <p>"Entry quality improved instantly. I stopped forcing bad setups."</p>
-          <cite>Ahmed, Crash 300</cite>
-        </blockquote>
-        <blockquote class="card reveal">
-          <p>"The license flow feels premium and support response is very fast."</p>
-          <cite>Omar, Boom 1000</cite>
-        </blockquote>
-        <blockquote class="card reveal">
-          <p>"Smart fallback trailing saved multiple trades that used to retrace."</p>
-          <cite>Fatima, Boom 500</cite>
-        </blockquote>
+        <blockquote class="card"><p>"The control panel feels institutional. Clean, confident execution."</p><cite>Ahmed, Crash 300</cite></blockquote>
+        <blockquote class="card"><p>"Support + licensing flow made this feel like a real premium product."</p><cite>Omar, Boom 1000</cite></blockquote>
+        <blockquote class="card"><p>"Trailing behavior improved my exits on smaller spikes."</p><cite>Fatima, Boom 500</cite></blockquote>
       </div>
     </section>
 
-    <section id="feedback" class="section feedback">
-      <div class="section-head reveal">
-        <p class="eyebrow">Feedback</p>
-        <h2>Send Your Experience</h2>
+    <section id="faq" class="panel split reveal">
+      <div class="faq-col">
+        <p class="eyebrow">04 — FAQ</p>
+        <h2>We got your answer</h2>
+        <details><summary>Can cracked copies run without license?</summary><p>No. Validation is required server-side, with revocation controls.</p></details>
+        <details><summary>Can we remotely block leaked keys?</summary><p>Yes. Use admin controls to revoke immediately.</p></details>
+        <details><summary>Can we move a user to new account?</summary><p>Yes. Use reset binding then let buyer activate again.</p></details>
       </div>
-      <form class="feedback-form card reveal" name="customer-feedback" method="POST" data-netlify="true">
+      <div class="newsletter panel-gradient">
+        <h3>Stay updated</h3>
+        <p>Get release notes, patch alerts, and tuning insights.</p>
+        <form name="newsletter" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <input type="email" name="email" required placeholder="email@example.com" />
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="feedback" class="panel reveal">
+      <div class="section-head"><p class="eyebrow">05 — Feedback</p><h2>Send your experience</h2></div>
+      <form class="feedback-form card" name="customer-feedback" method="POST" data-netlify="true">
         <input type="hidden" name="form-name" value="customer-feedback" />
-        <label>
-          Name
-          <input type="text" name="name" required />
-        </label>
-        <label>
-          Email
-          <input type="email" name="email" required />
-        </label>
-        <label>
-          Rating (1-5)
-          <input type="number" name="rating" min="1" max="5" required />
-        </label>
-        <label>
-          Feedback
-          <textarea name="message" rows="4" required></textarea>
-        </label>
+        <label>Name<input type="text" name="name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Rating (1-5)<input type="number" name="rating" min="1" max="5" required /></label>
+        <label>Feedback<textarea name="message" rows="4" required></textarea></label>
         <button class="btn btn-primary" type="submit">Submit Feedback</button>
       </form>
     </section>
 
-    <section id="pricing" class="section pricing reveal">
+    <section id="pricing" class="panel panel-gradient pricing reveal">
       <div class="price-card">
         <p class="eyebrow">Premium License</p>
         <h2>$299 <span>one-time</span></h2>
         <ul>
           <li>AutoSniper EA latest release</li>
-          <li>1 account locked license (server validated)</li>
-          <li>Protected download access</li>
-          <li>Future updates + direct support</li>
+          <li>1 account lock + runtime validation</li>
+          <li>Admin revocation protection</li>
+          <li>Protected download route</li>
         </ul>
         <button class="btn btn-primary js-buy" type="button">Buy With Stripe</button>
       </div>
-    </section>
-
-    <section id="faq" class="section faq reveal">
-      <h2>FAQ</h2>
-      <details>
-        <summary>Can cracked copies run without a license?</summary>
-        <p>No. Runtime validation blocks operation without a valid, active server-side license.</p>
-      </details>
-      <details>
-        <summary>Can this be made 100% uncrackable forever?</summary>
-        <p>No software is 100% unbreakable. The implemented model makes unauthorized use significantly harder and controllable through server-side checks and revocation.</p>
-      </details>
-      <details>
-        <summary>How does buyer download work?</summary>
-        <p>After successful payment, buyer gets a licensed success page and can download only through the protected endpoint.</p>
-      </details>
     </section>
   </main>
 

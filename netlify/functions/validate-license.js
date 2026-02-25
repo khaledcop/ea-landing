@@ -3,6 +3,11 @@ const {
   parseActivationToken,
   parseLicenseToken
 } = require("./lib/license-token");
+const {
+  getSecurityRecord,
+  hasSecurityStore,
+  setBoundAccount
+} = require("./lib/security-store");
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
@@ -25,6 +30,48 @@ exports.handler = async (event) => {
     const licensePayload = parseLicenseToken(licenseKey);
     if (!licensePayload) {
       return { statusCode: 403, body: JSON.stringify({ valid: false, reason: "Invalid license" }) };
+    }
+
+    if (hasSecurityStore()) {
+      const record = await getSecurityRecord(licensePayload.sid);
+
+      if (record?.revoked) {
+        return {
+          statusCode: 403,
+          body: JSON.stringify({ valid: false, reason: record.revocationReason || "License revoked" })
+        };
+      }
+
+      const bound = await setBoundAccount({ sessionId: licensePayload.sid, accountId });
+      if (!bound.ok) {
+        return {
+          statusCode: 403,
+          body: JSON.stringify({ valid: false, reason: bound.reason })
+        };
+      }
+
+      const expectedActivationToken = createActivationToken({
+        sessionId: licensePayload.sid,
+        accountId
+      });
+
+      if (activationToken && activationToken !== expectedActivationToken) {
+        return {
+          statusCode: 403,
+          body: JSON.stringify({ valid: false, reason: "Activation token mismatch" })
+        };
+      }
+
+      return {
+        statusCode: 200,
+        body: JSON.stringify({
+          valid: true,
+          mode: activationToken ? "validated" : "activated",
+          accountId,
+          activationToken: expectedActivationToken,
+          checkedAt: new Date().toISOString()
+        })
+      };
     }
 
     if (activationToken) {

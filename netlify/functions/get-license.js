@@ -1,5 +1,6 @@
 const Stripe = require("stripe");
 const { createLicenseToken } = require("./lib/license-token");
+const { ensureSecurityRecord, hasSecurityStore } = require("./lib/security-store");
 
 function getStripe() {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -27,6 +28,10 @@ exports.handler = async (event) => {
 
     const email = session.customer_details?.email || session.customer_email || "";
     const licenseKey = createLicenseToken({ sessionId: session.id, email });
+
+    if (hasSecurityStore()) {
+      await ensureSecurityRecord({ sessionId: session.id, email });
+    }
 
     return {
       statusCode: 200,

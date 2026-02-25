@@ -9,3 +9,23 @@
   from = "/api/validate-license"
   to = "/.netlify/functions/validate-license"
   status = 200
+
+[[redirects]]
+  from = "/api/admin/status"
+  to = "/.netlify/functions/admin-license-status"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/revoke"
+  to = "/.netlify/functions/admin-revoke-license"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/unrevoke"
+  to = "/.netlify/functions/admin-unrevoke-license"
+  status = 200
+
+[[redirects]]
+  from = "/api/admin/reset"
+  to = "/.netlify/functions/admin-reset-license"
+  status = 200
